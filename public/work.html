@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品 - Cldew</title>
+  <meta name="description" content="Cldew 的作品介紹。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/work.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/site.js" type="module"></script>
+  <script src="/js/work.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#article" data-i18n="skipArticle">跳到內文</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">Cldew</a>
+    <nav aria-label="主要導覽" data-i18n-label="mainNav">
+      <a href="/" data-i18n="works">作品</a>
+      <a href="/about" data-i18n="about">關於我</a>
+      <a target="_blank" rel="noopener" href="https://github.com/smashcldew">GitHub</a>
+    </nav>
+    <div class="prefs">
+      <button class="theme-button" id="theme-button" type="button">主題：跟隨系統</button>
+      <button class="theme-button" id="lang-button" type="button" lang="en">English</button>
+    </div>
+  </header>
+
+  <main class="work-layout">
+    <div class="island" id="island" hidden>
+      <button class="island-button" id="island-button" type="button" aria-expanded="false" aria-controls="island-nav" data-i18n="contents">本文目錄</button>
+      <nav class="island-nav" id="island-nav" aria-label="本文目錄" data-i18n-label="contents"></nav>
+    </div>
+
+    <article class="article" id="article" aria-busy="true">
+      <p class="message" id="message" role="status" data-i18n="loading">載入中…</p>
+      <noscript><p class="message">這個網站需要開啟 JavaScript 才能顯示作品。<br><span lang="en">Please enable JavaScript to view this site.</span></p></noscript>
+    </article>
+
+    <aside class="others" id="others" aria-labelledby="others-title" hidden>
+      <div class="others-heading">
+        <h2 id="others-title" data-i18n="otherWorks">其他作品</h2>
+        <a href="/" data-i18n="more">看更多</a>
+      </div>
+      <ul id="others-list"></ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <a target="_blank" rel="noopener" href="https://github.com/smashcldew/portfolio" data-i18n="source">這個網站的原始碼</a>
+  </footer>
+</body>
+</html>

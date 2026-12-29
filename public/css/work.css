@@ -1,0 +1,333 @@
+/* 作品頁：左側浮動島、中間文章、右側其他作品 */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.work-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 270px;
+  grid-template-areas: "island article others";
+  align-items: start;
+  gap: 28px;
+  padding-top: 20px;
+}
+
+/* 沒有目錄的作品，文章往左補滿 */
+.work-layout:has(.island[hidden]) {
+  grid-template-columns: minmax(0, 1fr) 270px;
+  grid-template-areas: "article others";
+}
+
+.island { grid-area: island; }
+.article { grid-area: article; }
+.others { grid-area: others; }
+
+.island,
+.others {
+  position: sticky;
+  top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* 浮動島 */
+.island-button { display: none; }
+
+.island-nav {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.island-nav a {
+  padding: 6px 10px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.island-nav .sub {
+  padding-left: 24px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.island-nav a:hover { background: var(--page); }
+
+.island-nav a[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 文章 */
+.article {
+  min-width: 0;
+  padding: 32px 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.article-header { margin-bottom: 28px; }
+
+.article h1 { margin: 2px 0 6px; }
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.article-summary {
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+}
+
+.article .cover {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.article .actions { margin-top: 10px; }
+
+.article-body {
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+
+.article-body h2 {
+  margin: 48px 0 12px;
+  font-size: 1.625rem;
+  line-height: 1.4;
+}
+
+.article-body h3 {
+  margin: 32px 0 8px;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.article-body p,
+.article-body ul,
+.article-body ol { margin: 0 0 16px; }
+
+.article-body ul,
+.article-body ol { padding-left: 1.5em; }
+
+.article-body li { margin-bottom: 6px; }
+
+.article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.article-body code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--page);
+  font-family: Consolas, "Cascadia Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.article-body pre {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: #16201d;
+  color: #e8ebe9;
+  line-height: 1.65;
+}
+
+.article-body pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+.token.comment { color: #8fa19a; }
+.token.keyword,
+.token.boolean { color: #f0b35c; }
+.token.string,
+.token.number { color: #a6d98a; }
+.token.function,
+.token.class-name { color: #7fd6e6; }
+
+.table-scroll {
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.article-body table { border-collapse: collapse; }
+
+.article-body th,
+.article-body td {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.article-body th { background: var(--page); }
+
+.article-empty { color: var(--muted); }
+
+/* 上一個、下一個 */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.pager a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pager a:hover strong { color: var(--accent); }
+
+.pager span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pager .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* 其他作品 */
+.others-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.others-heading h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.others-heading a { font-size: 0.875rem; }
+
+.others ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.others li + li { border-top: 1px solid var(--line); }
+
+.others li a {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--text);
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.others li a:hover strong { color: var(--accent); }
+
+.others strong,
+.others div > span { display: block; }
+
+.others strong { font-size: 0.9375rem; }
+
+.others div > span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.others .cover {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.others .cover-text {
+  justify-content: center;
+  padding: 6px 8px;
+}
+
+.others .cover-text span {
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.others .cover-text span:nth-child(n + 2) { display: none; }
+
+@media (max-width: 1100px) {
+  .work-layout,
+  .work-layout:has(.island[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "article" "others";
+  }
+
+  .others { position: static; }
+
+  /* 目錄收到左下角 */
+  .island {
+    position: fixed;
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column-reverse;
+    max-width: calc(100vw - 32px);
+    box-shadow: 0 4px 18px rgb(0 0 0 / 30%);
+  }
+
+  .island[hidden] { display: none; }
+
+  .island-button {
+    display: block;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .island-nav {
+    display: none;
+    max-height: 60vh;
+  }
+
+  .island.open .island-nav { display: flex; }
+
+  .site-footer { padding-bottom: 88px; }
+}
+
+@media (max-width: 600px) {
+  .article { padding: 22px 20px; }
+}

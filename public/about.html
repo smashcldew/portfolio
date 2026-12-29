@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="aboutTitle">關於我 - Cldew</title>
+  <meta name="description" content="Cldew 的簡介，以及作品中實際用過的技術。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/site.js" type="module"></script>
+  <script src="/js/about.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#skills" data-i18n="skipSkills">跳到技術</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">Cldew</a>
+    <nav aria-label="主要導覽" data-i18n-label="mainNav">
+      <a href="/" data-i18n="works">作品</a>
+      <a href="/about" aria-current="page" data-i18n="about">關於我</a>
+      <a target="_blank" rel="noopener" href="https://github.com/smashcldew">GitHub</a>
+    </nav>
+    <div class="prefs">
+      <button class="theme-button" id="theme-button" type="button">主題：跟隨系統</button>
+      <button class="theme-button" id="lang-button" type="button" lang="en">English</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1 data-i18n="about">關於我</h1>
+      <p data-i18n="aboutIntro">我是 Cldew，就讀國立金門大學資訊工程系二年級。目前先打好軟體工程的基礎，之後想往資訊安全發展。</p>
+    </div>
+
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title" data-i18n="skillsHeading">用過的技術</h2>
+      <p class="section-note" data-i18n="skillsNote">只列出作品裡實際用到的，右邊是用到它的作品。</p>
+      <div class="skills" id="skills" aria-busy="true"></div>
+      <p class="message" id="message" role="status" data-i18n="loading">載入中…</p>
+      <noscript><p class="message">這個網站需要開啟 JavaScript 才能顯示技術列表。<br><span lang="en">Please enable JavaScript to view this site.</span></p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a target="_blank" rel="noopener" href="https://github.com/smashcldew/portfolio" data-i18n="source">這個網站的原始碼</a>
+  </footer>
+</body>
+</html>

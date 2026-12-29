@@ -3,25 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cldew 作品集</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font-family: system-ui, "Microsoft JhengHei", sans-serif; display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; }
-  </style>
+  <title data-i18n="homeTitle">Cldew 的作品集</title>
+  <meta name="description" content="Cldew 為了弄懂技術而做的作品：多人連線、遊戲引擎、影像處理、AI 代理等。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/site.js" type="module"></script>
+  <script src="/js/home.js" type="module"></script>
 </head>
 <body>
-  <h1>Cldew 作品集</h1>
-  <p>網站建置中</p>
-  <p id="status">正在檢查資料庫…</p>
-  <script>
-    fetch("/api/health")
-      .then((response) => response.json())
-      .then((data) => {
-        document.getElementById("status").textContent = data.ok ? "資料庫連線正常" : "資料庫還沒接上";
-      })
-      .catch(() => {
-        document.getElementById("status").textContent = "後端沒有回應";
-      });
-  </script>
+  <a class="skip-link" href="#works" data-i18n="skipWorks">跳到作品</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">Cldew</a>
+    <nav aria-label="主要導覽" data-i18n-label="mainNav">
+      <a href="/" aria-current="page" data-i18n="works">作品</a>
+      <a href="/about" data-i18n="about">關於我</a>
+      <a target="_blank" rel="noopener" href="https://github.com/smashcldew">GitHub</a>
+    </nav>
+    <div class="prefs">
+      <button class="theme-button" id="theme-button" type="button">主題：跟隨系統</button>
+      <button class="theme-button" id="lang-button" type="button" lang="en">English</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1 data-i18n="homeHeading">為了弄懂技術而做的作品</h1>
+      <p data-i18n="homeIntro">涵蓋點對點連線、遊戲引擎、即時影像處理與 AI 代理，每個作品各處理一個技術主題。</p>
+    </div>
+
+    <ul class="works" id="works" aria-busy="true"></ul>
+    <p class="message" id="message" role="status" data-i18n="loading">載入中…</p>
+    <noscript><p class="message">這個網站需要開啟 JavaScript 才能顯示作品。<br><span lang="en">Please enable JavaScript to view this site.</span></p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <a target="_blank" rel="noopener" href="https://github.com/smashcldew/portfolio" data-i18n="source">這個網站的原始碼</a>
+  </footer>
 </body>
 </html>
