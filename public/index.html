@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cldew 作品集</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, "Microsoft JhengHei", sans-serif; display: grid; place-content: center; min-height: 100vh; margin: 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Cldew 作品集</h1>
+  <p>網站建置中</p>
+  <p id="status">正在檢查資料庫…</p>
+  <script>
+    fetch("/api/health")
+      .then((response) => response.json())
+      .then((data) => {
+        document.getElementById("status").textContent = data.ok ? "資料庫連線正常" : "資料庫還沒接上";
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "後端沒有回應";
+      });
+  </script>
+</body>
+</html>
