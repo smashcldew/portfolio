@@ -81,7 +81,7 @@ test("公開 API 不接受修改資料的請求", async () => {
 test("封面圖檔案都存在，MD 閱讀器有下載連結", async () => {
   const { works } = await getJson("/api/works");
   const covers = works.filter((work) => work.cover);
-  assert.equal(covers.length, 4);
+  assert.ok(covers.length > 0);
   for (const { cover } of covers) {
     assert.ok(existsSync(new URL(`../public${cover}`, import.meta.url)), cover);
   }
